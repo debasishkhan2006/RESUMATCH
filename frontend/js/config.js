@@ -4,7 +4,7 @@ const isLocal = ["localhost", "127.0.0.1"].includes(window.location.hostname);
 
 export const API_BASE_URL = isLocal
   ? "http://localhost:8000"
-  : "https://YOUR-SERVICE.onrender.com"; // Replace after deploying backend on Render
+  : "https://resumatch-api-cq0l.onrender.com";
 
 export const MAX_UPLOAD_BYTES = 5 * 1024 * 1024;
 export const REQUEST_TIMEOUT_MS = 120_000;
