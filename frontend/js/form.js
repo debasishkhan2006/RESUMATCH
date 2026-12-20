@@ -34,6 +34,7 @@ export function createFormController({ onSubmit }) {
   const resumeRemoveBtn = document.getElementById("resume-remove-btn");
   const resumeErrorEl = document.getElementById("resume-error");
 
+  const pageHeadingEl = document.getElementById("page-heading");
   const audienceHintEl = document.getElementById("audience-hint");
 
   const jdTextarea = document.getElementById("jd-textarea");
@@ -73,11 +74,17 @@ export function createFormController({ onSubmit }) {
   }
 
   function updateAudienceHint() {
-    if (!audienceHintEl) return;
-    audienceHintEl.textContent =
-      getAudience() === "recruiter"
+    const isRecruiter = getAudience() === "recruiter";
+    if (pageHeadingEl) {
+      pageHeadingEl.textContent = isRecruiter
+        ? strings.headingRecruiter
+        : strings.headingCandidate;
+    }
+    if (audienceHintEl) {
+      audienceHintEl.textContent = isRecruiter
         ? strings.audienceHintRecruiter
         : strings.audienceHintCandidate;
+    }
   }
 
   function updateJdWordCount() {
